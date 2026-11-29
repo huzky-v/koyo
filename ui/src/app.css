@@ -1,0 +1,210 @@
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --bg: #f8f7f4;
+  --bg-accent: radial-gradient(880px 380px at 50% -140px, rgba(249, 115, 22, 0.09), transparent 70%),
+    radial-gradient(600px 300px at 88% -80px, rgba(28, 25, 23, 0.03), transparent 65%);
+
+  --surface: #ffffff;
+  --surface-subtle: #f2efe9;
+  --surface-muted: #eae6de;
+  --surface-dark: #1c1917;
+  --surface-dark-hover: #292524;
+
+  --ink: #1c1917;
+  --ink-secondary: #44403c;
+  --ink-muted: #78716c;
+  --ink-subtle: #a8a29e;
+
+  --border: rgba(28, 25, 23, 0.09);
+  --border-strong: rgba(28, 25, 23, 0.16);
+
+  --accent: #ea580c;
+  --accent-hover: #c2410c;
+  --accent-soft: rgba(234, 88, 12, 0.1);
+  --accent-border: rgba(234, 88, 12, 0.24);
+  --accent-ring: rgba(234, 88, 12, 0.26);
+  --accent-shadow: 0 1px 4px rgba(234, 88, 12, 0.22);
+  --accent-shadow-hover: 0 3px 10px rgba(234, 88, 12, 0.28);
+
+  --input-bg: #ffffff;
+  --input-bg-focus: #ffffff;
+  --input-border: rgba(28, 25, 23, 0.15);
+  --input-border-hover: rgba(28, 25, 23, 0.28);
+
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.11);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+
+  --tint: rgba(28, 25, 23, 0.045);
+  --alert-bg: #fef2f2;
+  --alert-ink: #991b1b;
+  --shimmer: #e7e2d9;
+  --tone-0-bg: #ffedd5; --tone-0-ink: #9a3412;
+  --tone-1-bg: #e8edff; --tone-1-ink: #2e3192;
+  --tone-2-bg: #dff5ea; --tone-2-ink: #0d5c46;
+  --tone-3-bg: #fbe7ef; --tone-3-ink: #8f1d4c;
+  --tone-4-bg: #ece8e1; --tone-4-ink: #3f3b37;
+
+  /* Email workspace */
+  --mail-surface: #ffffff;
+  --mail-list-bg: #fcfbf9;
+  --mail-border: rgba(28, 25, 23, 0.09);
+  --mail-border-strong: rgba(28, 25, 23, 0.16);
+  --mail-ink: #1c1917;
+  --mail-ink-read: #292524;
+  --mail-ink-secondary: #57534e;
+  --mail-ink-muted: #78716c;
+  --mail-count-bg: #f0ece4;
+  --mail-count-ink: #44403c;
+  --mail-row-unread-bg: rgba(234, 88, 12, 0.03);
+  --mail-row-hover-bg: #f5f1ea;
+  --mail-row-active-bg: #fff7ed;
+  --mail-unread-time: #c2410c;
+  --mail-unread-ring: rgba(234, 88, 12, 0.16);
+  --mail-att-bg: #f8f6f2;
+  --mail-att-hover-ink: #9a3412;
+  --mail-skel-base: #f0ece4;
+  --mail-skel-shine: #e6dfd5;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --bg-accent: radial-gradient(880px 380px at 50% -140px, rgba(232, 59, 48, 0.14), transparent 70%),
+    radial-gradient(600px 300px at 12% -80px, rgba(249, 160, 58, 0.07), transparent 65%);
+
+  --surface: #141920;
+  --surface-subtle: #1b212a;
+  --surface-muted: #222934;
+  --surface-dark: #010409;
+  --surface-dark-hover: #21262d;
+
+  --ink: #f0f6fc;
+  --ink-secondary: #c9d1d9;
+  --ink-muted: #8b949e;
+  --ink-subtle: #6e7681;
+
+  --border: rgba(240, 246, 252, 0.09);
+  --border-strong: rgba(240, 246, 252, 0.18);
+
+  --accent: #f0643a;
+  --accent-hover: #ff7a52;
+  --accent-soft: rgba(240, 100, 58, 0.15);
+  --accent-border: rgba(240, 100, 58, 0.3);
+  --accent-ring: rgba(240, 100, 58, 0.32);
+  --accent-shadow: 0 1px 6px rgba(240, 100, 58, 0.24);
+  --accent-shadow-hover: 0 3px 12px rgba(240, 100, 58, 0.32);
+
+  --input-bg: #141920;
+  --input-bg-focus: #1b212a;
+  --input-border: rgba(240, 246, 252, 0.15);
+  --input-border-hover: rgba(240, 246, 252, 0.28);
+
+  --success: #3fb950;
+  --success-soft: rgba(63, 185, 80, 0.15);
+  --warning: #e3a03a;
+  --warning-soft: rgba(227, 160, 58, 0.15);
+  --danger: #f85149;
+  --danger-soft: rgba(248, 81, 73, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  --tint: rgba(240, 246, 252, 0.06);
+  --alert-bg: #2d1416;
+  --alert-ink: #ffa198;
+  --shimmer: #2d333b;
+  --tone-0-bg: rgba(249, 160, 58, 0.2); --tone-0-ink: #ffb454;
+  --tone-1-bg: rgba(99, 102, 241, 0.25); --tone-1-ink: #b6bcff;
+  --tone-2-bg: rgba(16, 185, 129, 0.22); --tone-2-ink: #6ee7b7;
+  --tone-3-bg: rgba(236, 72, 153, 0.22); --tone-3-ink: #f9a8d4;
+  --tone-4-bg: rgba(139, 148, 158, 0.25); --tone-4-ink: #c9d1d9;
+
+  --mail-surface: #141920;
+  --mail-list-bg: #11161d;
+  --mail-border: rgba(240, 246, 252, 0.09);
+  --mail-border-strong: rgba(240, 246, 252, 0.18);
+  --mail-ink: #f0f6fc;
+  --mail-ink-read: #c9d1d9;
+  --mail-ink-secondary: #8b949e;
+  --mail-ink-muted: #6e7681;
+  --mail-count-bg: #222934;
+  --mail-count-ink: #c9d1d9;
+  --mail-row-unread-bg: rgba(240, 100, 58, 0.05);
+  --mail-row-hover-bg: #1b212a;
+  --mail-row-active-bg: rgba(240, 100, 58, 0.12);
+  --mail-unread-time: var(--accent);
+  --mail-unread-ring: rgba(240, 100, 58, 0.22);
+  --mail-att-bg: #1b212a;
+  --mail-att-hover-ink: var(--ink);
+  --mail-skel-base: #1b212a;
+  --mail-skel-shine: #252d38;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: var(--bg-accent);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background: rgba(234, 88, 12, 0.18);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+code,
+pre,
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

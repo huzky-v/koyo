@@ -1,0 +1,32 @@
+// Deployed as is by the "Deploy to Cloudflare" button (no settings: the first-run wizard in the web UI configures everything).
+// The `koyo` CLI uses this file as a template and writes its own copy to ~/.koyo/wrangler.jsonc (absolute paths, plus MAIL_HOST/UI_HOSTNAME vars).
+{
+  "name": "koyo",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "preview_urls": false,
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "koyo",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": { "bindings": [{ "name": "HUB", "class_name": "Hub" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub"] }],
+  "triggers": { "crons": ["0 * * * *"] },
+  "ratelimits": [
+    { "name": "RL_GENERATE", "namespace_id": "424201", "simple": { "limit": 5, "period": 60 } },
+    { "name": "RL_API", "namespace_id": "424202", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RL_LOGIN", "namespace_id": "424203", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws", "/healthz"]
+  }
+}

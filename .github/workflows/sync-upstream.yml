@@ -1,0 +1,102 @@
+name: Sync Upstream
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1" # Weekly on Monday at 04:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository != 'huzky-v/koyo'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extract local Wrangler config IDs
+        id: local_cfg
+        run: |
+          node -e '
+            const fs = require("fs");
+            const raw = fs.readFileSync("wrangler.jsonc", "utf8");
+            const clean = raw.replace(/^\s*\/\/.*$/gm, "");
+            const cfg = JSON.parse(clean);
+            const db = (cfg.d1_databases && cfg.d1_databases[0]) || {};
+            fs.appendFileSync(
+              process.env.GITHUB_OUTPUT,
+              `name=${cfg.name || "koyo"}\n` +
+              `db_name=${db.database_name || "koyo"}\n` +
+              `db_id=${db.database_id || ""}\n`
+            );
+          '
+
+      - name: Sync with upstream code
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git remote get-url upstream >/dev/null 2>&1; then
+            git remote set-url upstream https://github.com/huzky-v/koyo.git
+          else
+            git remote add upstream https://github.com/huzky-v/koyo.git
+          fi
+
+          git fetch upstream main
+
+          if [ "$(git rev-list --count HEAD..upstream/main)" -eq 0 ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Record a merge commit with upstream/main while taking upstream's exact tree,
+          # then keep local .github/workflows so GITHUB_TOKEN never hits workflow permission errors.
+          git merge --no-commit --no-ff --allow-unrelated-histories -s ours upstream/main
+          git read-tree --reset -u upstream/main
+          git rm -rf --ignore-unmatch .github/workflows >/dev/null 2>&1 || true
+          if git cat-file -e HEAD:.github/workflows 2>/dev/null; then
+            git checkout HEAD -- .github/workflows
+          fi
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Restore local Wrangler config IDs
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          node -e '
+            const fs = require("fs");
+            let text = fs.readFileSync("wrangler.jsonc", "utf8");
+            const set = (key, val) => {
+              if (!val) return;
+              const re = new RegExp(`("${key}"\\s*:\\s*)"[^"]*"`);
+              if (re.test(text)) {
+                text = text.replace(re, (_, prefix) => `${prefix}${JSON.stringify(val)}`);
+              }
+            };
+            set("name", process.env.W_NAME);
+            set("database_name", process.env.W_DB_NAME);
+            if (process.env.W_DB_ID && process.env.W_DB_ID !== "00000000-0000-0000-0000-000000000000") {
+              set("database_id", process.env.W_DB_ID);
+            }
+            fs.writeFileSync("wrangler.jsonc", text);
+          '
+        env:
+          W_NAME: ${{ steps.local_cfg.outputs.name }}
+          W_DB_NAME: ${{ steps.local_cfg.outputs.db_name }}
+          W_DB_ID: ${{ steps.local_cfg.outputs.db_id }}
+
+      - name: Commit and push
+        if: steps.merge.outputs.changed == 'true'
+        run: |
+          git add wrangler.jsonc
+          if git diff --cached --quiet && [ ! -f .git/MERGE_HEAD ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git commit --no-edit -m "chore: sync with upstream"
+          git push origin HEAD:main
