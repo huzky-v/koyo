@@ -458,33 +458,50 @@
             </div>
             <code class="address-code">{inbox.address}</code>
             <div class="meta-actions">
-              <button type="button" class="copy-btn" class:copied onclick={copy}>
+              <button
+                type="button"
+                class="copy-btn"
+                class:copied
+                onclick={copy}
+                aria-label={copied ? "Copied" : "Copy address"}
+                title={copied ? "Copied" : "Copy address"}
+              >
                 {#if copied}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
-                  Copied
                 {:else}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>
-                  Copy
                 {/if}
               </button>
-              <button type="button" class="btn-subtle" onclick={extend} disabled={expired}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <line x1="5" y1="12" x2="19" y2="12" />
+              <button
+                type="button"
+                class="btn-subtle"
+                onclick={extend}
+                disabled={expired}
+                aria-label={`Extend +${cfg.defaultTtlMinutes}m`}
+                title={`Extend +${cfg.defaultTtlMinutes}m`}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="10" y1="2" x2="14" y2="2" />
+                  <line x1="12" y1="14" x2="15" y2="11" />
+                  <circle cx="12" cy="14" r="8" />
                 </svg>
-                {cfg.defaultTtlMinutes}m
               </button>
-              <button type="button" class="btn-danger-ghost" onclick={discard}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <button
+                type="button"
+                class="btn-danger-ghost"
+                onclick={discard}
+                aria-label="Revoke address"
+                title="Revoke address"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="4.9" y1="4.9" x2="19.1" y2="19.1" />
                 </svg>
-                Revoke
               </button>
             </div>
           </div>
@@ -503,15 +520,20 @@
                 </button>
               {/each}
             </div>
-            <button type="button" class="btn-primary compact" onclick={generate} disabled={busy}>
+            <button
+              type="button"
+              class="btn-primary compact"
+              onclick={generate}
+              disabled={busy}
+              aria-label={busy ? "Creating address" : "New address"}
+              title={busy ? "Creating address" : "New address"}
+            >
               {#if busy}
                 <span class="spinner" aria-hidden="true"></span>
-                Creating…
               {:else}
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 5v14M5 12h14" />
                 </svg>
-                New address
               {/if}
             </button>
           </div>
@@ -1055,14 +1077,14 @@
   .copy-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 11px;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
     border-radius: var(--radius-pill);
     border: 1px solid var(--border-strong);
     background: var(--surface);
     color: var(--ink-secondary);
-    font-size: 0.8rem;
-    font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
     transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
@@ -1173,13 +1195,13 @@
   .btn-subtle {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    border: 1px solid var(--border);
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-strong);
     background: transparent;
     color: var(--ink-secondary);
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 5px 10px;
     border-radius: var(--radius-pill);
     cursor: pointer;
     flex-shrink: 0;
@@ -1200,13 +1222,13 @@
   .btn-danger-ghost {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
     border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
     background: transparent;
     color: var(--danger);
-    font-size: 0.8rem;
-    font-weight: 600;
-    padding: 5px 10px;
     border-radius: var(--radius-pill);
     cursor: pointer;
     flex-shrink: 0;
@@ -1288,8 +1310,9 @@
   }
 
   .btn-primary.compact {
-    padding: 7px 14px;
-    font-size: 0.82rem;
+    width: 30px;
+    height: 30px;
+    padding: 0;
   }
 
   .btn-primary.full {
@@ -1415,6 +1438,11 @@
     text-align: center;
     padding: 36px 24px;
     gap: 8px;
+  }
+
+  .list-empty {
+    /* Compensate for .pane-header height so the empty state aligns vertically with .reader-empty */
+    padding-bottom: 82px;
   }
 
   .empty-radar,
